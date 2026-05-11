@@ -220,6 +220,10 @@ public Result<Void> auditComment(
         导出图片
     </button>
 
+    <button onclick="copyImage()">
+        复制图片
+    </button>
+
 </div>
 
 <div id="capture">
@@ -272,7 +276,7 @@ function renderCode(){
 
         const codeEl = document.createElement("code");
 
-        // 支持:
+        // 可修改语言:
         // language-java
         // language-c
         // language-cpp
@@ -318,6 +322,41 @@ async function downloadImage(){
     link.click();
 }
 
+async function copyImage(){
+
+    const target = document.getElementById("capture");
+
+    const canvas = await html2canvas(target,{
+
+        scale:2,
+
+        backgroundColor:"#ffffff",
+
+        useCORS:true
+    });
+
+    canvas.toBlob(async function(blob){
+
+        try{
+
+            await navigator.clipboard.write([
+
+                new ClipboardItem({
+                    "image/png": blob
+                })
+
+            ]);
+
+            alert("图片已复制，可直接粘贴到 Word");
+
+        }catch(err){
+
+            alert("复制失败：" + err);
+        }
+
+    });
+}
+
 // 初始化
 renderCode();
 
@@ -325,4 +364,3 @@ renderCode();
 
 </body>
 </html>
-```
